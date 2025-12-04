@@ -1,0 +1,62 @@
+.option-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px;
+}
+
+.title {
+  text-align: center;
+  font-size: 22px;
+  color: #222;
+  font-weight: 600;
+  margin-bottom: 40px;
+  max-width: 600px;
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.robot {
+  width: 140px;
+  height: auto;
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Animación flotante */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Globos modernos */
+.bubble {
+  padding: 18px 25px;
+  background: #eef3ff;
+  border-radius: 20px;
+  border: 2px solid #c8d7ff;
+  cursor: pointer;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 500;
+  color: #2a3f7d;
+  transition: 0.2s ease;
+  width: 260px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.bubble:hover {
+  background: #dce6ff;
+  transform: translateY(-3px);
+  box-shadow: 0px 6px 14px rgba(0, 0, 0, 0.12);
+}

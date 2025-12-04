@@ -1,0 +1,111 @@
+.robot-msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #eef3ff;
+  padding: 12px 15px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  max-width: 75%;
+  box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+}
+
+.user-msg {
+  background: #d1ffd6;
+  padding: 12px 15px;
+  border-radius: 12px;
+  margin-left: auto;
+  margin-bottom: 10px;
+  max-width: 75%;
+  box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+}
+
+.robot-icon {
+  width: 40px;
+  height: auto;
+}
+
+.typing-animation {
+  display: flex;
+  gap: 5px;
+  padding: 8px 12px;
+  background: #eef3ff;
+  border-radius: 10px;
+}
+
+.typing-animation span {
+  width: 8px;
+  height: 8px;
+  background: #6f8cff;
+  border-radius: 50%;
+  display: inline-block;
+  animation: typingBounce 1.4s infinite ease-in-out;
+}
+
+.typing-animation span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-animation span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-6px); }
+}
+.robot-msg .markdown-content,
+.robot-msg {
+  max-width: 100%;          /* No exceder el ancho de la burbuja */
+  word-wrap: break-word;    /* Romper palabras largas */
+  white-space: pre-wrap;    /* Mantener saltos de línea de Markdown */
+}
+
+/* Código dentro de Markdown */
+.robot-msg pre {
+  white-space: pre-wrap;    /* Evitar overflow horizontal */
+  word-wrap: break-word;
+  overflow-x: auto;         /* Scroll horizontal solo si es necesario */
+}
+
+.back-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 5px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.back-button:hover {
+  background-color: #0056b3;
+}
+
+
+.chat-input {
+  display: flex;
+  gap: 10px; /* espacio entre input y botón */
+  padding: 10px; /* espacio interno de la caja */
+  border-top: 1px solid #ddd;
+}
+
+.chat-input input {
+  flex: 1; /* que ocupe todo el ancho disponible */
+  padding: 10px; /* agrega espacio interno para que el texto no quede pegado */
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+.chat-input button {
+  padding: 10px 20px; /* agranda el botón y separa del input */
+  border-radius: 8px;
+  border: none;
+  background-color: #007bff;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
