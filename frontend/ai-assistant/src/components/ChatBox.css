@@ -1,30 +1,76 @@
-.robot-msg {
+/* Contenedor principal del chat */
+.chat-box {
+  width: 700px;           /* ancho fijo deseado */
+  max-width: 700px;       /* evita que se reduzca demasiado */
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  height: 80vh;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  overflow: hidden;       /* no scroll horizontal */
+  background-color: #fff;
+  padding-bottom: 10px;
+}
+
+/* Mensajes */
+.messages {
+  flex: 1;
+  overflow-y: auto;       /* scroll vertical solo si hay muchos mensajes */
+  overflow-x: hidden;     /* nunca scroll horizontal */
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Burbujas de usuario y robot */
+.robot-msg, .user-msg {
   display: flex;
   align-items: flex-start;
   gap: 10px;
+  width: 100%;
+}
+
+.robot-msg {
   background: #eef3ff;
-  padding: 12px 15px;
+  padding: 15px 20px;
   border-radius: 12px;
-  margin-bottom: 10px;
-  max-width: 75%;
   box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+  justify-content: flex-start;
 }
 
 .user-msg {
   background: #d1ffd6;
-  padding: 12px 15px;
+  padding: 15px 20px;
   border-radius: 12px;
-  margin-left: auto;
-  margin-bottom: 10px;
-  max-width: 75%;
   box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+  justify-content: flex-end;
 }
 
+/* Contenido dentro de las burbujas */
+.robot-msg .markdown-content, .user-msg span {
+  display: inline-block;
+  padding: 12px;
+  border-radius: 8px;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  width: 100%;              /* ancho fijo igual que el contenedor */
+  box-sizing: border-box;    /* incluye padding dentro del ancho */
+  background: #f1f1f1;
+}
+
+.robot-msg .markdown-content {
+  background: #e0f7fa;
+}
+
+/* Icono del robot */
 .robot-icon {
   width: 40px;
-  height: auto;
+  height: 40px;
 }
 
+/* Animación de typing */
 .typing-animation {
   display: flex;
   gap: 5px;
@@ -54,20 +100,14 @@
   0%, 60%, 100% { transform: translateY(0); }
   30% { transform: translateY(-6px); }
 }
-.robot-msg .markdown-content,
-.robot-msg {
-  max-width: 100%;          /* No exceder el ancho de la burbuja */
-  word-wrap: break-word;    /* Romper palabras largas */
-  white-space: pre-wrap;    /* Mantener saltos de línea de Markdown */
-}
 
-/* Código dentro de Markdown */
 .robot-msg pre {
-  white-space: pre-wrap;    /* Evitar overflow horizontal */
+  white-space: pre-wrap;
   word-wrap: break-word;
-  overflow-x: auto;         /* Scroll horizontal solo si es necesario */
+  overflow-x: auto;
 }
 
+/* Botón de volver al menú */
 .back-button {
   position: absolute;
   top: 10px;
@@ -84,28 +124,43 @@
   background-color: #0056b3;
 }
 
-
+/* Input y botón del chat */
 .chat-input {
   display: flex;
-  gap: 10px; /* espacio entre input y botón */
-  padding: 10px; /* espacio interno de la caja */
-  border-top: 1px solid #ddd;
+  width: 100%;
+  gap: 10px;
+  padding: 12px;
+  border-top: 1px solid #ccc;
+  box-sizing: border-box;
 }
 
 .chat-input input {
-  flex: 1; /* que ocupe todo el ancho disponible */
-  padding: 10px; /* agrega espacio interno para que el texto no quede pegado */
+  flex: 1;
+  padding: 14px;
   border-radius: 8px;
   border: 1px solid #ccc;
   font-size: 16px;
+  box-sizing: border-box;
 }
 
 .chat-input button {
-  padding: 10px 20px; /* agranda el botón y separa del input */
+  padding: 14px 28px;
   border-radius: 8px;
   border: none;
   background-color: #007bff;
   color: white;
   cursor: pointer;
   font-weight: bold;
+}
+
+.chat-input button:hover {
+  background-color: #0056b3;
+}
+
+/* ===== Responsive: adaptarse a móviles ===== */
+@media (max-width: 750px) {
+  .chat-box {
+    width: 95%;
+    max-width: 95%;
+  }
 }

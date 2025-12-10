@@ -2,10 +2,17 @@ import React from "react";
 import robotImg from "../assets/robot.png";
 import "./OptionSelector.css";
 
-export default function OptionSelector({ onSelect }) {
+export default function OptionSelector({ onSelect, themeMode }) {
   return (
     <div className="option-container">
-      <h2 className="title">
+      
+      <h2
+        className="title"
+        style={{
+          color: themeMode === "dark" ? "white" : "black",
+          transition: "color 0.3s ease"
+        }}
+      >
         Hi! I'm Byron, your financial IA assistant.  
         What do you want to learn today?
       </h2>

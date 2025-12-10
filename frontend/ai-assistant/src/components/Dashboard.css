@@ -110,3 +110,16 @@
   margin-bottom: 10px;
   color: #2c3e50;
 }
+/* ===== Dashboard: ajuste de colores para dark mode ===== */
+.dashboard-wrapper.dark-mode .robot-section p {
+  color: #f0f0f0; /* texto claro para el título STOCK EXCHANGE */
+}
+
+.dashboard-wrapper.dark-mode .card {
+  color: #f0f0f0;        /* texto general dentro de las tarjetas */
+  background-color: #2c2c2c; /* opcional: si quieres un fondo oscuro para la card */
+}
+
+.dashboard-wrapper.dark-mode .card strong {
+  color: #ffffff;        /* los labels como Ticker, Valuation, etc. en blanco */
+}

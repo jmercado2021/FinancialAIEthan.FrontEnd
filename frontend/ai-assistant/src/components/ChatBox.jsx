@@ -98,13 +98,14 @@ function ChatBox({ sendMessage, userName, handleUserName, selectedOption, goBack
   {msg.sender === "robot" && (
     <img src={robotImg} alt="robot" className="robot-icon" />
   )}
-  {msg.sender === "robot" ? (
-    <div className="markdown-content">
-      <ReactMarkdown>{msg.text}</ReactMarkdown>
-    </div>
-  ) : (
-    <span>{msg.text}</span>
-  )}
+{msg.sender === "robot" ? (
+  <div className="markdown-content">
+    <ReactMarkdown>{msg.text}</ReactMarkdown>
+  </div>
+) : (
+  <span>{msg.text}</span>
+)}
+
 </div>
         ))}
 

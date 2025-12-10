@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import robotImage from "../assets/robot.png";
 import "./Dashboard.css";
 
-const Dashboard = ({ companies, fetchCompanies, goBack }) => {
+const Dashboard = ({ companies, fetchCompanies, goBack, bgColor }) => {
   const [loading, setLoading] = useState(false);
 
   const handleReload = async () => {
@@ -23,6 +23,11 @@ const Dashboard = ({ companies, fetchCompanies, goBack }) => {
     }
   }, [companies]);
 
+  // Determinar colores de texto y fondo según bgColor
+  const isDarkMode = bgColor === "#1e1e1e";
+  const textColor = isDarkMode ? "#fff" : "#000";
+  const cardBgColor = isDarkMode ? "#2c2c2c" : "#ffffff";
+
   return (
     <div className="dashboard-wrapper">
       {/* Botones Reload y Menu */}
@@ -39,7 +44,7 @@ const Dashboard = ({ companies, fetchCompanies, goBack }) => {
         {/* Robot a la izquierda */}
         <div className="robot-section">
           <img src={robotImage} alt="Robot" className="robot-image" />
-          <p>STOCK EXCHANGE</p>
+          <p style={{ color: textColor }}>STOCK EXCHANGE</p>
 
           {loading && (
             <div className="loading-container">
@@ -57,14 +62,27 @@ const Dashboard = ({ companies, fetchCompanies, goBack }) => {
         <div className="cards-container">
           {!loading &&
             companies.map((c, idx) => (
-              <div key={idx} className="card">
+              <div
+                key={idx}
+                className="card"
+                style={{ color: textColor, backgroundColor: cardBgColor }}
+              >
                 <h3>{c.name}</h3>
-                <p><strong>Ticker:</strong> {c.ticker}</p>
-                <p><strong>Valuation:</strong> {c.valuation.toLocaleString()}</p>
-                <p><strong>Revenue:</strong> {c.revenue.toLocaleString()}</p>
-                <p><strong>Profit:</strong> {c.profit.toLocaleString()}</p>
-                <p><strong>Profit:</strong> {c.AnnualRange.toLocaleString()}</p>
-                
+                <p>
+                  <strong>Ticker:</strong> {c.ticker}
+                </p>
+                <p>
+                  <strong>Valuation:</strong> {c.valuation.toLocaleString()}
+                </p>
+                <p>
+                  <strong>Revenue:</strong> {c.revenue.toLocaleString()}
+                </p>
+                <p>
+                  <strong>Profit:</strong> {c.profit.toLocaleString()}
+                </p>
+                <p>
+                  <strong>Annual Range:</strong> {c.AnnualRange.toLocaleString()}
+                </p>
               </div>
             ))}
         </div>

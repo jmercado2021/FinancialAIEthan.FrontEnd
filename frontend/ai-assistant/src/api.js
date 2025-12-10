@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "http://localhost:5004/api", // Cambiar al backend real
+  baseURL: "http://localhost:5000/api", // Cambiar al backend real
   headers: { "Content-Type": "application/json" },
 });
 
