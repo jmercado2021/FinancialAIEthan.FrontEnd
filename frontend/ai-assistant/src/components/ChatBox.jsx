@@ -2,27 +2,43 @@ import React, { useState, useRef, useEffect } from "react";
 import ReactMarkdown from "react-markdown"; // <-- Para renderizar Markdown
 import robotImg from "../assets/robot.png";
 import "./ChatBox.css";
+import remarkGfm from "remark-gfm";
 function ChatBox({ sendMessage, userName, handleUserName, selectedOption, goBack }) {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
   const messagesEndRef = useRef(null);
+  const shouldAutoScroll = useRef(false);
 
   // Mensaje inicial con animación de typing
-  useEffect(() => {
-    if (!userName) {
-      setTyping(true);
-      setTimeout(() => {
-        setMessages([
-          {
-            sender: "robot",
-            text: "Hi! I'm Byron 🤖. Before we begin, what's your name?"
-          }
-        ]);
-        setTyping(false);
-      }, 800);
-    }
-  }, [userName]);
+useEffect(() => {
+  if (!userName) {
+    setTyping(true);
+    setTimeout(() => {
+      setMessages([
+        {
+          sender: "robot",
+          text: "Hi! I'm Ethan 🤖. Before we begin, what's your name?"
+        }
+      ]);
+      setTyping(false);
+    }, 600);
+  } else {
+    setMessages([
+      {
+        sender: "robot",
+        text: `Welcome back, **${userName}** 👋\n\n${getMessageByOption()}`
+      }
+    ]);
+  }
+}, [selectedOption]);
+
+useEffect(() => {
+  if (shouldAutoScroll.current) {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    shouldAutoScroll.current = false;
+  }
+}, [messages]);
 
   // Mensaje inicial según la opción seleccionada
   const getMessageByOption = () => {
@@ -36,14 +52,7 @@ function ChatBox({ sendMessage, userName, handleUserName, selectedOption, goBack
     }
   };
 
-  // Scroll automático
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
 
-  useEffect(() => {
-    scrollToBottom();
-  }, [messages, typing]);
 
   const handleSend = async () => {
     if (!input.trim()) return;
@@ -66,16 +75,17 @@ function ChatBox({ sendMessage, userName, handleUserName, selectedOption, goBack
     }
 
     // Mensaje del usuario
-    setMessages(prev => [...prev, { sender: "user", text: currentInput }]);
-
+    shouldAutoScroll.current = true;
+setMessages(prev => [...prev, { sender: "user", text: currentInput }]);
     try {
       setTyping(true);
       const answer = await sendMessage(currentInput);
 
-      setTimeout(() => {
-        setMessages(prev => [...prev, { sender: "robot", text: answer }]);
-        setTyping(false);
-      }, 600);
+     setTimeout(() => {
+  shouldAutoScroll.current = true;
+  setMessages(prev => [...prev, { sender: "robot", text: answer }]);
+  setTyping(false);
+}, 600);
     } catch (err) {
       setMessages(prev => [
         ...prev,
@@ -100,7 +110,9 @@ function ChatBox({ sendMessage, userName, handleUserName, selectedOption, goBack
   )}
 {msg.sender === "robot" ? (
   <div className="markdown-content">
-    <ReactMarkdown>{msg.text}</ReactMarkdown>
+   <ReactMarkdown remarkPlugins={[remarkGfm]}>
+  {msg.text}
+</ReactMarkdown>
   </div>
 ) : (
   <span>{msg.text}</span>

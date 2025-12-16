@@ -9,7 +9,7 @@ const Dashboard = ({ companies, fetchCompanies, goBack, bgColor }) => {
     if (!fetchCompanies) return;
     setLoading(true);
     try {
-      await fetchCompanies(); // recarga las compañías desde App.js
+      await fetchCompanies();
     } catch (err) {
       console.error("Error reloading companies:", err);
     } finally {
@@ -23,13 +23,12 @@ const Dashboard = ({ companies, fetchCompanies, goBack, bgColor }) => {
     }
   }, [companies]);
 
-  // Determinar colores de texto y fondo según bgColor
   const isDarkMode = bgColor === "#1e1e1e";
   const textColor = isDarkMode ? "#fff" : "#000";
-  const cardBgColor = isDarkMode ? "#2c2c2c" : "#ffffff";
+  const cardBgColor = isDarkMode ? "#2c2c2c" : "#fff";
 
   return (
-    <div className="dashboard-wrapper">
+    <div className="dashboard-wrapper" style={{ backgroundColor: bgColor }}>
       {/* Botones Reload y Menu */}
       <div className="menu-container">
         <button className="reload-button" onClick={handleReload}>
@@ -44,7 +43,9 @@ const Dashboard = ({ companies, fetchCompanies, goBack, bgColor }) => {
         {/* Robot a la izquierda */}
         <div className="robot-section">
           <img src={robotImage} alt="Robot" className="robot-image" />
-          <p style={{ color: textColor }}>STOCK EXCHANGE</p>
+          <p style={{ color: textColor, fontWeight: "bold", marginTop: "10px" }}>
+            STOCK EXCHANGE
+          </p>
 
           {loading && (
             <div className="loading-container">
