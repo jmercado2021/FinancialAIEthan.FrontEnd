@@ -17,6 +17,14 @@ const Dashboard = ({ companies, fetchCompanies, goBack, bgColor }) => {
     }
   };
 
+  const formatMoney = (value) => {
+    if (value === null || value === undefined) return "N/A";
+    if (value >= 1_000_000_000_000) return (value / 1_000_000_000_000).toFixed(2) + "T";
+    if (value >= 1_000_000_000) return (value / 1_000_000_000).toFixed(2) + "B";
+    if (value >= 1_000_000) return (value / 1_000_000).toFixed(2) + "M";
+    return value.toLocaleString();
+  };
+
   useEffect(() => {
     if (companies && companies.length > 0) {
       setLoading(false);
@@ -40,7 +48,7 @@ const Dashboard = ({ companies, fetchCompanies, goBack, bgColor }) => {
       </div>
 
       <div className="dashboard-container">
-        {/* Robot a la izquierda */}
+        {/* Robot */}
         <div className="robot-section">
           <img src={robotImage} alt="Robot" className="robot-image" />
           <p style={{ color: textColor, fontWeight: "bold", marginTop: "10px" }}>
@@ -59,30 +67,40 @@ const Dashboard = ({ companies, fetchCompanies, goBack, bgColor }) => {
           )}
         </div>
 
-        {/* Tarjetas */}
+        {/* Cards */}
         <div className="cards-container">
           {!loading &&
-            companies.map((c, idx) => (
+            companies?.map((c, idx) => (
               <div
                 key={idx}
                 className="card"
                 style={{ color: textColor, backgroundColor: cardBgColor }}
               >
                 <h3>{c.name}</h3>
+
+                <p><strong>Ticker:</strong> {c.ticker}</p>
+
                 <p>
-                  <strong>Ticker:</strong> {c.ticker}
+                  <strong>Market Cap:</strong> ${formatMoney(c.marketCap)}
                 </p>
+
                 <p>
-                  <strong>Valuation:</strong> {c.valuation.toLocaleString()}
+                  <strong>Stock Price:</strong>{" "}
+                  {c.stockPrice !== null && c.stockPrice !== undefined
+                    ? `$${c.stockPrice.toFixed(2)}`
+                    : "N/A"}
                 </p>
+
                 <p>
-                  <strong>Revenue:</strong> {c.revenue.toLocaleString()}
+                  <strong>Revenue:</strong> ${formatMoney(c.revenue)}
                 </p>
+
                 <p>
-                  <strong>Profit:</strong> {c.profit.toLocaleString()}
+                  <strong>Profit:</strong> ${formatMoney(c.profit)}
                 </p>
+
                 <p>
-                  <strong>Annual Range:</strong> {c.AnnualRange.toLocaleString()}
+                  <strong>52W Range:</strong> {c.fiftyTwoWeekRange || "N/A"}
                 </p>
               </div>
             ))}
